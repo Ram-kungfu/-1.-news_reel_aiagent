@@ -26,6 +26,7 @@ import requests
 from PIL import Image, ImageDraw, ImageFont, features
 
 import config as C
+import fb_reels
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 log = logging.getLogger("news-agent")
