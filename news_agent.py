@@ -269,6 +269,7 @@ def main() -> int:
 
         media_id = publish(video, caption)
         save_seen([i["hash"] for i in items if i["hash"]])
+        telegram(fb_reels.post_reel(video, caption))
         telegram(f"✅ रील पोस्ट हो गई। ID: {media_id}")
         return 0
     except Exception as exc:  # noqa: BLE001
