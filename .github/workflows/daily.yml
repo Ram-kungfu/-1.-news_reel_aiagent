@@ -3,7 +3,7 @@ name: Daily News Reel Agent
 on:
   schedule:
     - cron: "30 4 * * *"
-      timezone: "Asia/Riyadh"   # भारत के लिए: "Asia/Kolkata"
+      timezone: "Asia/Kolkata"   # भारत के लिए: "Asia/Kolkata"
   workflow_dispatch:
     inputs:
       mode:
