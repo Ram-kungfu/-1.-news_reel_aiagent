@@ -6,7 +6,7 @@ def env(key: str, default: str = "") -> str:
     return (os.getenv(key) or default).strip()
 
 
-CHANNEL_NAME = env("CHANNEL_NAME", "वर्ल्ड चैनल लेटेस्ट न्यूज़")
+CHANNEL_NAME = env("CHANNEL_NAME", "Daily World News")
 TTS_VOICE = env("TTS_VOICE", "hi-IN-MadhurNeural")
 
 IG_USER_ID = env("IG_USER_ID")
