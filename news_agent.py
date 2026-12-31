@@ -26,6 +26,7 @@ import requests
 from PIL import Image, ImageDraw, ImageFont, features
 
 import config as C
+import photos
 import fb_reels
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -129,13 +130,18 @@ def make_slide(path: str, label: str, headline: str, source: str) -> None:
     d = ImageDraw.Draw(img)
     d.rectangle((0, 0, W, 330), fill="#b91c1c")
     draw_block(d, C.CHANNEL_NAME, 200, 54, "white")
-    draw_block(d, label, 520, 60, "#38bdf8")
-    size = 76
-    while size > 44 and len(wrap(headline, size, W - 140)) > 7:
+    photo = photos.get(label)
+    if photo:
+        img.paste(photo[0], (0, 330))
+        d.rectangle((0, 970, W, 1030), fill="#000000")
+        draw_block(d, f"प्रतीकात्मक तस्वीर | Photo: {photo[1]} / Pexels", 1010, 28, "white")
+    draw_block(d, label, 1130, 56, "#38bdf8")
+    size = 68
+    while size > 40 and len(wrap(headline, size, W - 140)) > 5:
         size -= 4
-    draw_block(d, headline, 720, size, "#fde047")
+    draw_block(d, headline, 1240, size, "#fde047")
     if source:
-        draw_block(d, f"स्रोत: {source}", 1550, 40, "#cbd5e1")
+        draw_block(d, f"स्रोत: {source}", 1730, 40, "#cbd5e1")
     img.save(path)
 
 
